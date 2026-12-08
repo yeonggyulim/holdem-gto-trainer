@@ -988,11 +988,6 @@ button.cell:hover {
   gap: 6px;
   min-width: 0;
 }
-
-.field--wide {
-  grid-column: 1 / -1;
-}
-
 .field__label {
   font-size: 10.5px;
   color: var(--muted);
@@ -1388,6 +1383,10 @@ button.cell:hover {
 
   .po-inputs {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .field--wide {
+    grid-column: 1 / -1;
   }
 
   .segmented__btn {
