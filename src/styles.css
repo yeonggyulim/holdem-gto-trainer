@@ -963,6 +963,9 @@ button.cell:hover {
   padding: 8px 10px;
   border-radius: 8px;
   white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .segmented__btn.is-on {
@@ -984,6 +987,10 @@ button.cell:hover {
   flex-direction: column;
   gap: 6px;
   min-width: 0;
+}
+
+.field--wide {
+  grid-column: 1 / -1;
 }
 
 .field__label {
@@ -1381,6 +1388,11 @@ button.cell:hover {
 
   .po-inputs {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .segmented__btn {
+    font-size: 11px;
+    padding: 8px 6px;
   }
 
   .po-stats {

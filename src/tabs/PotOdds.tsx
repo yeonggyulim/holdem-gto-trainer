@@ -129,7 +129,7 @@ function Calculator() {
               onChange={(e) => setOuts(Math.max(0, Math.min(21, Math.round(toNumber(e.target.value)))))}
             />
           </label>
-          <div className="field">
+          <div className="field field--wide">
             <span className="field__label">스트리트</span>
             <div className="segmented">
               <button
