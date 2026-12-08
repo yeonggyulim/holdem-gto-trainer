@@ -317,7 +317,7 @@ h2 {
   color: #402d10;
 }
 
-.chip--ghost {
+.chip--ghost:not(.chip--on) {
   background: transparent;
 }
 
