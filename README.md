@@ -32,8 +32,15 @@ npm run check:ranges  # 레인지 문자열 검증(표기 오류·중복 확인)
 
 ## 배포
 
-`main` 브랜치에 푸시하면 `.github/workflows/deploy.yml`이 GitHub Pages로 자동 배포합니다.
-(Vite `base`는 `/holdem-gto-trainer/`)
+현재는 **`gh-pages` 브랜치 정적 배포**로 운영합니다.
+
+- 코드 수정 후 `./scripts/deploy.sh` 실행 → `dist` 빌드를 `gh-pages` 브랜치로 푸시
+- GitHub Pages 설정: Settings → Pages → Deploy from a branch → `gh-pages` / (root)
+- 라이브: https://yeonggyulim.github.io/holdem-gto-trainer/
+
+`.github/workflows/deploy.yml`(Actions 자동 배포)은 Pickle GitHub 앱에 `workflows` 권한이 없어
+현재 푸시할 수 없습니다. 권한 승인 후 `docs/github-actions-deploy.yml.pending`을
+`.github/workflows/deploy.yml`로 옮기고 Pages 소스를 "GitHub Actions"로 바꾸면 됩니다.
 
 ## 참고
 

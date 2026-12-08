@@ -5,6 +5,3 @@ dist-ssr
 .DS_Store
 .vite
 *.log
-
-# 승인 대기 중인 Actions 워크플로 사본(Workflows 권한 승인 후 .github/workflows로 이동)
-ops/
