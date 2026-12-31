@@ -1435,3 +1435,62 @@ button.cell:hover {
     transition: none !important;
   }
 }
+
+/* Apps-in-Toss preview: light chrome and readable study panels; original card table remains. */
+:root {
+  color-scheme: light;
+  --bg: #f5f7fa;
+  --panel: #fff;
+  --panel-2: #f7f8fa;
+  --line: #d3dbe3;
+  --line-soft: #e6eaf0;
+  --gold: #775521;
+  --gold-deep: #b98c43;
+  --text: #172630;
+  --muted: #536474;
+  --fold: #e8edf3;
+  --shadow: 0 6px 20px rgba(32, 48, 65, .06);
+}
+body { background: var(--bg); }
+.app { padding-bottom: max(44px, env(safe-area-inset-bottom)); }
+.header { background: rgba(245,247,250,.97); border-color: var(--line-soft); }
+.brand__mark { color: #f2dfb2; }
+.tabs__btn { background: #fff; border: 1px solid var(--line-soft); }
+.tabs__btn:hover { background: #f0f3f6; }
+.tabs__btn.is-on, .chip--on, .chip.is-on { background: #174e3b; color: white; border-color: #174e3b; box-shadow: none; }
+.chip--on b { color: white; }
+.chip { background: white; min-height: 38px; }
+.learning-note { display:flex; flex-direction:column; gap:4px; padding:12px 14px; margin-top:12px; background:#edf4f2; color:#2b584a; border:1px solid #d2e5dd; border-radius:12px; font-size:12px; line-height:1.55; }
+.learning-note strong { font-size:13px; }
+.hud__tile, .posstats__item,.po-stat,.viewer__stat,.hand-detail { background: #fff; }
+.hud__reset { background:#fff; min-width:36px; min-height:36px; top:-7px; right:-3px; }
+.panel { min-width:0; border:1px solid var(--line-soft); }
+.tab, .matrix, .matrix__row { min-width:0; }
+.matrix__row { grid-template-columns:repeat(13,minmax(0,1fr)); }
+.cell--fold { color:#4e5c69; border:1px solid #cbd4df; }
+.cell--selected { outline:2px dashed #1b3450; }
+.cell--raise,.cell--call { color:#fff; }
+.cell--raise.cell--selected,.cell--call.cell--selected { outline-color:white; }
+.badge--raise { color:#9a372c; background:#fbe8e5; }
+.badge--call { color:#216c52; background:#e4f4ec; }
+.seat--hero { color:#ebc77b; }
+.action { box-shadow: none; min-height:48px; }
+.feedback--ok { background:#e9f6ef; }
+.feedback--no { background:#fff0ee; }
+.feedback--ok .feedback__verdict,.po-verdict--call .po-verdict__value,.po-stat__value.is-call,.viewer__stat--call .viewer__stat-value,.hand-detail--call .hand-detail__action { color:#19664a; }
+.feedback--no .feedback__verdict,.po-verdict--fold .po-verdict__value,.po-stat__value.is-fold,.viewer__stat--raise .viewer__stat-value,.hand-detail--raise .hand-detail__action { color:#a03229; }
+.feedback__detail,.feedback__detail b,.po-verdict__sub { color:#263746; }
+.next { background:#174e3b; color:#fff; min-height:44px; }
+.next .action__key {color:#fff; border-color:#fff8; }
+.field__input { background:#fff; }
+.segmented { background:#f3f5f8; }
+.segmented__btn { min-height:38px; }
+.segmented__btn.is-on { background:#fff; color:#174e3b; box-shadow:0 1px 4px #0001; }
+.po-verdict--call { background:#e9f6ef; }
+.po-verdict--fold { background:#fff0ee; }
+.po-scenario { background:#f5f7fa; }
+.viewer__stat--fold .viewer__stat-value,.hand-detail--fold .hand-detail__action {color:#526473;}
+.footer { color:#536474; font-size:12px; }
+.chip.chip--on, .chip.is-on { background:#174e3b; color:white; border-color:#174e3b; }
+.chip, .segmented__btn { min-height:44px; }
+.tabs__btn { min-height:44px; }

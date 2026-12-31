@@ -51,14 +51,6 @@ export default function App() {
             <h1>홀덤 GTO 트레이너</h1>
             <p>6-Max · 100bb · Preflop &amp; Pot Odds</p>
           </div>
-          <a
-            className="brand__link"
-            href="https://github.com/yeonggyulim/holdem-gto-trainer"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub ↗
-          </a>
         </div>
 
         <nav className="tabs" role="tablist" aria-label="트레이너 탭">
@@ -75,6 +67,10 @@ export default function App() {
           ))}
         </nav>
       </header>
+      <aside className="learning-note" aria-label="학습용 안내">
+        <strong>학습용 홀덤 퀴즈 · 계산기</strong>
+        <span>실제 베팅·상금·환전·게임머니 거래 기능은 없어요. 예제는 가상의 수치이며 실제 결과를 보장하지 않습니다.</span>
+      </aside>
 
       {tab === 'preflop' && <PreflopQuiz />}
       {tab === 'pot' && <PotOdds />}
@@ -84,10 +80,7 @@ export default function App() {
         6맥스 노앤티 100bb 기준 GTO 솔버 차트를 학습용으로 정리한 근사 레인지입니다. 실전 상대·스택·안티에 따라
         달라질 수 있어요.
         <br />
-        기록은 이 브라우저(localStorage)에만 저장됩니다 ·{' '}
-        <a href="https://github.com/yeonggyulim/holdem-gto-trainer" target="_blank" rel="noreferrer">
-          소스 보기
-        </a>
+        기록은 이 기기의 웹 저장소에만 저장됩니다. 로그인·외부 전송은 없어요.
       </footer>
     </div>
   )

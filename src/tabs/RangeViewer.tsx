@@ -127,8 +127,8 @@ export function RangeViewer() {
                 {combosOf(selected)} 콤보 · 전체 핸드의 {((combosOf(selected) / 1326) * 100).toFixed(2)}%
                 {selectedAction !== 'fold' && (
                   <>
-                    {' '}· {situation.raiseShort === 'Raise' ? '오픈' : '3-벳'} 레인지 내{' '}
-                    {((combosOf(selected) / ((situation.raisePercent / 100) * 1326)) * 100).toFixed(1)}%
+                    {' '}· {selectedAction === 'call' ? '콜' : situation.raiseShort === 'Raise' ? '오픈' : '3-벳'} 레인지 내{' '}
+                    {((combosOf(selected) / (((selectedAction === 'call' ? situation.callPercent : situation.raisePercent) / 100) * 1326)) * 100).toFixed(1)}%
                   </>
                 )}
               </div>

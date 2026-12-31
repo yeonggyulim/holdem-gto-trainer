@@ -60,7 +60,7 @@ function ResultBlock({ pot, bet, outs, street }: CalcProps) {
         </div>
         <div className="po-stat">
           <span className="po-stat__label">브레이크이븐 아웃츠</span>
-          <span className="po-stat__value">{Math.ceil(req / (street === 'flop' ? 4 : 2))}장</span>
+          <span className="po-stat__value">{Array.from({ length: 22 }, (_, i) => i).find((i) => equityFromOuts(i, street) >= req) ?? "범위 밖"}장</span>
           <span className="po-stat__sub">이 승률을 넘기려면 필요한 아웃츠 수</span>
         </div>
       </div>
@@ -85,7 +85,7 @@ function Calculator() {
 
   const potNum = toNumber(pot)
   const betNum = toNumber(bet)
-  const valid = potNum > 0 && betNum > 0 && outs > 0
+  const valid = potNum > 0 && betNum > 0
 
   return (
     <section className="tab">
@@ -335,8 +335,8 @@ export function PotOddsQuiz() {
             </div>
             <p className="feedback__note">
               {isCall
-                ? `에퀴티가 필요 승률보다 ${fmt(eq - req)}%p 높습니다. 콜하면 장기적으로 +${fmt(evOfCall(scenario.pot, scenario.bet, eq), 2)}bb 이익입니다.`
-                : `에퀴티가 필요 승률보다 ${fmt(req - eq)}%p 부족합니다. 콜하면 장기적으로 ${fmt(evOfCall(scenario.pot, scenario.bet, eq), 2)}bb 손해입니다.`}
+                ? `에퀴티가 필요 승률보다 ${fmt(eq - req)}%p 높습니다. 단순 모델의 기대값은 +${fmt(evOfCall(scenario.pot, scenario.bet, eq), 2)}bb로 계산됩니다.`
+                : `에퀴티가 필요 승률보다 ${fmt(req - eq)}%p 부족합니다. 단순 모델의 기대값은 ${fmt(evOfCall(scenario.pot, scenario.bet, eq), 2)}bb로 계산됩니다.`}
             </p>
             <button className="next" onClick={next}>
               다음 문제 <span className="action__key">Space</span>
@@ -357,7 +357,7 @@ export function PotOdds() {
           계산기 모드
         </button>
         <button className={`segmented__btn ${mode === 'quiz' ? 'is-on' : ''}`} onClick={() => setMode('quiz')}>
-          실전 퀴즈
+          연습 퀴즈
         </button>
       </div>
       {mode === 'calc' ? <Calculator /> : <PotOddsQuiz />}

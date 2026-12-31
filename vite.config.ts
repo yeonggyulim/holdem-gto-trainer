@@ -1,8 +1,5 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// GitHub Pages 배포 경로: https://yeonggyulim.github.io/holdem-gto-trainer/
-export default defineConfig({
-  base: '/holdem-gto-trainer/',
-  plugins: [react()],
-})
+// Apps-in-Toss bundle: assets are relative to the SDK-managed WebView root.
+export default defineConfig({ base: './', plugins: [react()] })
